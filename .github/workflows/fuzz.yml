@@ -1,5 +1,10 @@
 name: Fuzz
 on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'pom.xml'
+      - '.github/workflows/fuzz.yml'
   schedule:
     - cron: '0 3 * * 1'
   workflow_dispatch:
