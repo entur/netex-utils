@@ -33,7 +33,7 @@ class NetexIdParserFuzzTest {
 
 	private final NetexIdValidatingParser parser = NetexIdValidatingParser.getInstance();
 
-	@FuzzTest(maxDuration = "10s")
+	@FuzzTest(maxDuration = "300s")
 	void validatingParserIsConsistentWithValidator(String id) {
 		if (parser.validate(id)) {
 			String rebuilt = parser.getCodespace(id) + ":" + parser.getType(id) + ":" + parser.getValue(id);
