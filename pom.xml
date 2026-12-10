@@ -9,7 +9,7 @@
     <description>Netex utility classes</description>
     <properties>
         <jmh.version>1.37</jmh.version>
-        <jreleaser-maven-plugin.version>1.26.0</jreleaser-maven-plugin.version>
+        <jreleaser-maven-plugin.version>1.27.0</jreleaser-maven-plugin.version>
         <junit-jupiter.version>6.1.3</junit-jupiter.version>
         <maven-assembly-plugin.version>3.8.0</maven-assembly-plugin.version>
         <maven-build-helper-plugin.version>1.12</maven-build-helper-plugin.version>
@@ -24,7 +24,7 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <slf4j.version>2.0.20</slf4j.version>
         <spotless.version>2.44.2</spotless.version>
-        <teavm.version>0.16.0</teavm.version>
+        <teavm.version>0.17.0</teavm.version>
     </properties>
     <dependencies>
         <!-- Source: https://mvnrepository.com/artifact/org.slf4j/slf4j-api -->
@@ -110,7 +110,7 @@
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>license-maven-plugin</artifactId>
-                <version>2.7.1</version>
+                <version>2.10.0</version>
                 <configuration>
                     <organizationName>Entur</organizationName>
                     <inceptionYear>2019</inceptionYear>
@@ -366,7 +366,7 @@
                     <plugin>
                         <groupId>org.codehaus.mojo</groupId>
                         <artifactId>build-helper-maven-plugin</artifactId>
-                        <version>3.6.2</version>
+                        <version>3.9.0</version>
                         <executions>
                             <execution>
                                 <id>add-test-source</id>
@@ -454,7 +454,7 @@
                     <plugin>
                         <groupId>org.codehaus.mojo</groupId>
                         <artifactId>build-helper-maven-plugin</artifactId>
-                        <version>3.6.2</version>
+                        <version>3.9.0</version>
                         <executions>
                             <execution>
                                 <id>add-teavm-source</id>
