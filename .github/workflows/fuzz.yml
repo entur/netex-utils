@@ -1,0 +1,32 @@
+name: Fuzz
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+jobs:
+  fuzz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - name: Run fuzz tests
+        env:
+          JAZZER_FUZZ: 1
+        run: mvn test -Dtest='*FuzzTest' -P '!codestyle' -Dlicense.skip=true -Dsort.skip=true -B
+      - name: Upload findings
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-findings
+          path: |
+            .cifuzz-corpus/
+            **/Crash_*
+            target/surefire-reports/
